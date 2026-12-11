@@ -1,21 +1,28 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { storeJson } from '../fileModels/store.json'
 
 export const current = VersionInfo.of({
-  version: '0.26.2:3',
+  version: '0.26.2:5',
   releaseNotes: {
     en_US:
-      "Lidarr can now download through slskd directly: the Lidarr action has a new Lidarr plugin method that creates an API key for the Tubifarry plugin and shows the address and key to enter in Lidarr. Changing Soularr's search settings no longer restarts slskd or interrupts downloads. Download Location is now Download Folder and Sharing is now Shared Folder, with clearer descriptions of which folder does what.",
+      'You can now save downloads to a StartOS shared volume, and share a folder from one. The shared folder no longer has to be in the same place as the download folder. Existing settings stay as they are. Give slskd access to a volume under Shared Volumes in StartOS, then run Download Folder or Shared Folder.',
     es_ES:
-      'Lidarr ahora puede descargar directamente a través de slskd: la acción Lidarr tiene un nuevo método, Plugin de Lidarr, que crea una clave de API para el plugin Tubifarry y muestra la dirección y la clave que debes introducir en Lidarr. Cambiar los ajustes de búsqueda de Soularr ya no reinicia slskd ni interrumpe las descargas. Ubicación de descarga ahora es Carpeta de descargas y Compartir ahora es Carpeta compartida, con descripciones más claras de para qué sirve cada carpeta.',
+      'Ahora puedes guardar las descargas en un volumen compartido de StartOS y compartir una carpeta desde uno. La carpeta compartida ya no tiene que estar en el mismo sitio que la carpeta de descargas. Los ajustes existentes no cambian. Da acceso a slskd a un volumen en Volúmenes compartidos en StartOS y ejecuta Carpeta de descargas o Carpeta compartida.',
     de_DE:
-      'Lidarr kann jetzt direkt über slskd herunterladen: Die Aktion Lidarr hat die neue Methode Lidarr-Plugin, die einen API-Schlüssel für das Tubifarry-Plugin anlegt und die Adresse und den Schlüssel anzeigt, die du in Lidarr einträgst. Änderungen an den Sucheinstellungen von Soularr starten slskd nicht mehr neu und unterbrechen keine Downloads. Download-Ort heißt jetzt Download-Ordner und Freigabe heißt jetzt Freigegebener Ordner, mit klareren Beschreibungen, welcher Ordner wofür da ist.',
+      'Du kannst Downloads jetzt auf einem freigegebenen Volume von StartOS speichern und einen Ordner davon freigeben. Der freigegebene Ordner muss nicht mehr am selben Ort wie der Download-Ordner liegen. Bestehende Einstellungen bleiben unverändert. Gib slskd in StartOS unter „Freigegebene Volumes“ Zugriff auf ein Volume und führe dann Download-Ordner oder Freigegebener Ordner aus.',
     pl_PL:
-      'Lidarr może teraz pobierać bezpośrednio przez slskd: akcja Lidarr ma nową metodę Wtyczka Lidarr, która tworzy klucz API dla wtyczki Tubifarry i pokazuje adres oraz klucz do wpisania w Lidarr. Zmiana ustawień wyszukiwania Soularr nie uruchamia już slskd ponownie i nie przerywa pobierania. Lokalizacja pobierania to teraz Folder pobierania, a Udostępnianie to teraz Folder udostępniony, z jaśniejszymi opisami, do czego służy każdy folder.',
+      'Możesz teraz zapisywać pobrane pliki na woluminie współdzielonym StartOS i udostępniać z niego folder. Udostępniany folder nie musi już być w tym samym miejscu co folder pobierania. Dotychczasowe ustawienia pozostają bez zmian. Przyznaj slskd dostęp do woluminu w sekcji Woluminy współdzielone w StartOS, a następnie uruchom akcję Folder pobierania lub Folder udostępniony.',
     fr_FR:
-      "Lidarr peut désormais télécharger directement via slskd : l'action Lidarr propose une nouvelle méthode, Plugin Lidarr, qui crée une clé API pour le plugin Tubifarry et affiche l'adresse et la clé à saisir dans Lidarr. Modifier les réglages de recherche de Soularr ne redémarre plus slskd et n'interrompt plus les téléchargements. Emplacement de téléchargement devient Dossier de téléchargement et Partage devient Dossier partagé, avec des descriptions plus claires du rôle de chaque dossier.",
+      'Vous pouvez désormais enregistrer les téléchargements sur un volume partagé de StartOS et partager un dossier depuis un tel volume. Le dossier partagé ne doit plus être au même endroit que le dossier de téléchargement. Les réglages existants restent inchangés. Donnez à slskd accès à un volume dans Volumes partagés de StartOS, puis lancez Dossier de téléchargement ou Dossier partagé.',
   },
   migrations: {
-    up: async ({ effects }) => {},
+    // Before 0.26.2:5 the shared folder was always where the download folder was.
+    up: async ({ effects }) => {
+      const store = await storeJson.read().once()
+      if (store?.shareFolder && !store.shareSource) {
+        await storeJson.merge(effects, { shareSource: store.downloadTarget })
+      }
+    },
     down: IMPOSSIBLE,
   },
 })
