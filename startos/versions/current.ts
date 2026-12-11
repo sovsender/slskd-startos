@@ -1,21 +1,28 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { storeJson } from '../fileModels/store.json'
 
 export const current = VersionInfo.of({
-  version: '0.26.2:4',
+  version: '0.26.2:5',
   releaseNotes: {
     en_US:
-      'Requires StartOS 0.4.3 or later. If you use the Soularr method, update Lidarr to 3.1.6.5079:1 or later as well. The Soulseek Peers port now accepts TCP only, the one protocol Soulseek uses.',
+      'You can now save downloads to a StartOS shared volume, and share a folder from one. The shared folder no longer has to be in the same place as the download folder. Existing settings stay as they are. Give slskd access to a volume under Shared Volumes in StartOS, then run Download Folder or Shared Folder.',
     es_ES:
-      'Requiere StartOS 0.4.3 o posterior. Si usas el método Soularr, actualiza también Lidarr a 3.1.6.5079:1 o posterior. El puerto de usuarios de Soulseek ahora solo acepta TCP, el único protocolo que usa Soulseek.',
+      'Ahora puedes guardar las descargas en un volumen compartido de StartOS y compartir una carpeta desde uno. La carpeta compartida ya no tiene que estar en el mismo sitio que la carpeta de descargas. Los ajustes existentes no cambian. Da acceso a slskd a un volumen en Volúmenes compartidos en StartOS y ejecuta Carpeta de descargas o Carpeta compartida.',
     de_DE:
-      'Erfordert StartOS 0.4.3 oder neuer. Wenn du die Methode Soularr verwendest, aktualisiere auch Lidarr auf 3.1.6.5079:1 oder neuer. Der Port für Soulseek-Peers nimmt jetzt nur noch TCP an, das einzige Protokoll, das Soulseek verwendet.',
+      'Du kannst Downloads jetzt auf einem freigegebenen Volume von StartOS speichern und einen Ordner davon freigeben. Der freigegebene Ordner muss nicht mehr am selben Ort wie der Download-Ordner liegen. Bestehende Einstellungen bleiben unverändert. Gib slskd in StartOS unter „Freigegebene Volumes“ Zugriff auf ein Volume und führe dann Download-Ordner oder Freigegebener Ordner aus.',
     pl_PL:
-      'Wymaga StartOS 0.4.3 lub nowszego. Jeśli używasz metody Soularr, zaktualizuj też Lidarr do 3.1.6.5079:1 lub nowszego. Port użytkowników Soulseek przyjmuje teraz tylko TCP, jedyny protokół używany przez Soulseek.',
+      'Możesz teraz zapisywać pobrane pliki na woluminie współdzielonym StartOS i udostępniać z niego folder. Udostępniany folder nie musi już być w tym samym miejscu co folder pobierania. Dotychczasowe ustawienia pozostają bez zmian. Przyznaj slskd dostęp do woluminu w sekcji Woluminy współdzielone w StartOS, a następnie uruchom akcję Folder pobierania lub Folder udostępniony.',
     fr_FR:
-      'Nécessite StartOS 0.4.3 ou une version ultérieure. Si vous utilisez la méthode Soularr, mettez aussi Lidarr à jour vers 3.1.6.5079:1 ou une version ultérieure. Le port des pairs Soulseek n’accepte plus que TCP, le seul protocole utilisé par Soulseek.',
+      'Vous pouvez désormais enregistrer les téléchargements sur un volume partagé de StartOS et partager un dossier depuis un tel volume. Le dossier partagé ne doit plus être au même endroit que le dossier de téléchargement. Les réglages existants restent inchangés. Donnez à slskd accès à un volume dans Volumes partagés de StartOS, puis lancez Dossier de téléchargement ou Dossier partagé.',
   },
   migrations: {
-    up: async ({ effects }) => {},
+    // Before 0.26.2:5 the shared folder was always where the download folder was.
+    up: async ({ effects }) => {
+      const store = await storeJson.read().once()
+      if (store?.shareFolder && !store.shareSource) {
+        await storeJson.merge(effects, { shareSource: store.downloadTarget })
+      }
+    },
     down: IMPOSSIBLE,
   },
 })
