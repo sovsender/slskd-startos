@@ -50,7 +50,7 @@ Two oneshots run as root before the daemons: `prepare-downloads` gives uid 1000 
 
 ## Volume and Data Layout
 
-The package has two volumes of its own and mounts one folder or two from the selected file manager. While the Lidarr method is Soularr, the package's own code also mounts Lidarr's shared key directory.
+The package has two volumes of its own and mounts one folder or two from the selected file manager. While the Lidarr method is Soularr, the package's own code also mounts the volume Lidarr publishes its API key on.
 
 | Volume / source                      | Mounted in    | Mount point                                                             | Contents                                                                               |
 | ------------------------------------ | ------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -59,7 +59,7 @@ The package has two volumes of its own and mounts one folder or two from the sel
 | `main`, subpath `soularr`            | `soularr-sub` | `/data`                                                                 | Soularr's `config.ini` and its state files (search attempts, failed imports)           |
 | File manager `data`, download folder | both          | `/mnt/filebrowser/<folder>` or `/mnt/nextexplorer/<folder>`, read-write | Finished downloads                                                                     |
 | File manager `data`, shared folder   | `slskd-sub`   | `/mnt/filebrowser/<folder>` or `/mnt/nextexplorer/<folder>`, read-only  | Files shared with other Soulseek users                                                 |
-| Lidarr `startos`, subpath `share`    | package code  | `startos:/lidarr-share`, read-only                                      | Lidarr's API key                                                                       |
+| Lidarr `public`                      | package code  | `startos:/lidarr-share`, read-only                                      | Lidarr's API key                                                                       |
 
 The download folder is mounted at the same path Lidarr uses for that file manager (`/mnt/filebrowser`, `/mnt/nextexplorer`), so the path Soularr hands to Lidarr is valid inside Lidarr. Only the download folder and the shared folder are mounted, not the rest of the file manager's storage. Incomplete downloads stay on `main` and move to the download folder when they finish.
 
@@ -89,9 +89,9 @@ All three dependencies are optional, and each is declared only while the package
 | ------------------- | ---------------------------- | --------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------- |
 | FileBrowser Quantum | It is the download location  | `exists`                          | `data`: the download folder read-write, the shared folder read-only | Holds finished downloads and the shared folder        |
 | NextExplorer        | It is the download location  | `exists`                          | `data`: the download folder read-write, the shared folder read-only | Holds finished downloads and the shared folder        |
-| Lidarr              | The Lidarr method is Soularr | `running`, health check `primary` | `startos`, subpath `share`, read-only                               | Supplies the missing-album list and imports downloads |
+| Lidarr              | The Lidarr method is Soularr | `running`, health check `primary` | `public`, read-only                                                 | Supplies the missing-album list and imports downloads |
 
-The file manager only has to be installed, not running. If it is uninstalled, slskd refuses to start with a message naming it. Lidarr is reached at its bridge address on its `ui-multi` host, port 8686, with the key it publishes in `share/api-key`. While Lidarr is uninstalled, the Soularr daemon is not started and the `lidarr-missing` health check reports it. With the Lidarr plugin method, Lidarr is not a dependency: Lidarr dials slskd, at slskd's bridge address, which the Lidarr action shows.
+The file manager only has to be installed, not running. If it is uninstalled, slskd refuses to start with a message naming it. Lidarr is reached at its bridge address on its `ui-multi` host, port 8686, with the key it publishes as `api-key` on its `public` volume; a Lidarr too old to have that volume shows the `lidarr-key` health check. While Lidarr is uninstalled, the Soularr daemon is not started and the `lidarr-missing` health check reports it. With the Lidarr plugin method, Lidarr is not a dependency: Lidarr dials slskd, at slskd's bridge address, which the Lidarr action shows.
 
 ## Network Access and Interfaces
 

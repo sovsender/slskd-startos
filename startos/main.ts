@@ -71,8 +71,8 @@ async function readLidarrApiKey(effects: T.Effects) {
         location: lidarrShare,
         target: {
           packageId: 'lidarr',
-          volumeId: 'startos',
-          subpath: 'share',
+          volumeId: 'public',
+          subpath: null,
           readonly: true,
           idmap: [],
         },
@@ -234,7 +234,7 @@ async function build(root: T.Effects, effects: T.Effects) {
 
   let slskdMounts = sdk.Mounts.of()
     .mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: 'slskd',
       mountpoint: appDir,
       readonly: false,
@@ -322,7 +322,7 @@ async function build(root: T.Effects, effects: T.Effects) {
         { imageId: 'soularr' },
         sdk.Mounts.of()
           .mountVolume({
-            volumeId: 'main',
+            volume: sdk.volumes.main,
             subpath: 'soularr',
             mountpoint: soularrDataDir,
             readonly: false,

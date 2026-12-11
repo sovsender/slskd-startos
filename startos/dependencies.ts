@@ -46,9 +46,9 @@ export const dependencies = sdk.Dependencies.of()
       description: lidarrDescription,
       metadata: {
         title: 'Lidarr',
-        icon: 'https://raw.githubusercontent.com/sovsender/lidarr-startos/db8f422cc30ed963c58cb8a1130f5af78b0cdbd0/icon.png',
+        icon: 'https://raw.githubusercontent.com/Start9Labs/lidarr-startos/7ca0fc8cc31d327381c548995fb6cb0b19391e53/icon.png',
       },
-      versionRange: '>=3.1.6.5079:0',
+      versionRange: '>=3.1.6.5079:1',
       kind: 'running',
       healthChecks: ['primary'],
       enabled: async ({ effects }) =>

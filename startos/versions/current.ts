@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.26.2:3',
+  version: '0.26.2:4',
   releaseNotes: {
     en_US:
-      "Lidarr can now download through slskd directly: the Lidarr action has a new Lidarr plugin method that creates an API key for the Tubifarry plugin and shows the address and key to enter in Lidarr. Changing Soularr's search settings no longer restarts slskd or interrupts downloads. Download Location is now Download Folder and Sharing is now Shared Folder, with clearer descriptions of which folder does what.",
+      'Requires StartOS 0.4.3 or later. If you use the Soularr method, update Lidarr to 3.1.6.5079:1 or later as well. The Soulseek Peers port now accepts TCP only, the one protocol Soulseek uses.',
     es_ES:
-      'Lidarr ahora puede descargar directamente a través de slskd: la acción Lidarr tiene un nuevo método, Plugin de Lidarr, que crea una clave de API para el plugin Tubifarry y muestra la dirección y la clave que debes introducir en Lidarr. Cambiar los ajustes de búsqueda de Soularr ya no reinicia slskd ni interrumpe las descargas. Ubicación de descarga ahora es Carpeta de descargas y Compartir ahora es Carpeta compartida, con descripciones más claras de para qué sirve cada carpeta.',
+      'Requiere StartOS 0.4.3 o posterior. Si usas el método Soularr, actualiza también Lidarr a 3.1.6.5079:1 o posterior. El puerto de usuarios de Soulseek ahora solo acepta TCP, el único protocolo que usa Soulseek.',
     de_DE:
-      'Lidarr kann jetzt direkt über slskd herunterladen: Die Aktion Lidarr hat die neue Methode Lidarr-Plugin, die einen API-Schlüssel für das Tubifarry-Plugin anlegt und die Adresse und den Schlüssel anzeigt, die du in Lidarr einträgst. Änderungen an den Sucheinstellungen von Soularr starten slskd nicht mehr neu und unterbrechen keine Downloads. Download-Ort heißt jetzt Download-Ordner und Freigabe heißt jetzt Freigegebener Ordner, mit klareren Beschreibungen, welcher Ordner wofür da ist.',
+      'Erfordert StartOS 0.4.3 oder neuer. Wenn du die Methode Soularr verwendest, aktualisiere auch Lidarr auf 3.1.6.5079:1 oder neuer. Der Port für Soulseek-Peers nimmt jetzt nur noch TCP an, das einzige Protokoll, das Soulseek verwendet.',
     pl_PL:
-      'Lidarr może teraz pobierać bezpośrednio przez slskd: akcja Lidarr ma nową metodę Wtyczka Lidarr, która tworzy klucz API dla wtyczki Tubifarry i pokazuje adres oraz klucz do wpisania w Lidarr. Zmiana ustawień wyszukiwania Soularr nie uruchamia już slskd ponownie i nie przerywa pobierania. Lokalizacja pobierania to teraz Folder pobierania, a Udostępnianie to teraz Folder udostępniony, z jaśniejszymi opisami, do czego służy każdy folder.',
+      'Wymaga StartOS 0.4.3 lub nowszego. Jeśli używasz metody Soularr, zaktualizuj też Lidarr do 3.1.6.5079:1 lub nowszego. Port użytkowników Soulseek przyjmuje teraz tylko TCP, jedyny protokół używany przez Soulseek.',
     fr_FR:
-      "Lidarr peut désormais télécharger directement via slskd : l'action Lidarr propose une nouvelle méthode, Plugin Lidarr, qui crée une clé API pour le plugin Tubifarry et affiche l'adresse et la clé à saisir dans Lidarr. Modifier les réglages de recherche de Soularr ne redémarre plus slskd et n'interrompt plus les téléchargements. Emplacement de téléchargement devient Dossier de téléchargement et Partage devient Dossier partagé, avec des descriptions plus claires du rôle de chaque dossier.",
+      'Nécessite StartOS 0.4.3 ou une version ultérieure. Si vous utilisez la méthode Soularr, mettez aussi Lidarr à jour vers 3.1.6.5079:1 ou une version ultérieure. Le port des pairs Soulseek n’accepte plus que TCP, le seul protocole utilisé par Soulseek.',
   },
   migrations: {
     up: async ({ effects }) => {},
