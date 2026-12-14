@@ -3,6 +3,8 @@ import { sdk } from '../sdk'
 
 const nullableString = z.string().nullable().catch(null)
 
+const storageSource = z.enum(['filebrowser', 'nextexplorer', 'volume'])
+
 const shape = z.looseObject({
   adminPassword: nullableString,
   jwtKey: nullableString,
@@ -11,12 +13,15 @@ const shape = z.looseObject({
   pluginApiKey: nullableString,
   soulseekUsername: nullableString,
   soulseekPassword: nullableString,
-  downloadTarget: z
-    .enum(['filebrowser', 'nextexplorer'])
-    .nullable()
-    .catch(null),
+  downloadTarget: storageSource.nullable().catch(null),
   filebrowserFolder: z.string().catch('slskd'),
   nextexplorerFolder: z.string().catch('Files/slskd'),
+  // Volumes are kept by id, because the user can rename them.
+  downloadVolumeId: nullableString,
+  volumeFolder: z.string().catch('slskd'),
+  // Null shares nothing. A null folder shares the whole volume.
+  shareSource: storageSource.nullable().catch(null),
+  shareVolumeId: nullableString,
   shareFolder: nullableString,
   soularrEnabled: z.boolean().catch(false),
   lidarrPluginEnabled: z.boolean().catch(false),

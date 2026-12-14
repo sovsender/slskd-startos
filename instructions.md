@@ -9,12 +9,17 @@
 
 - **Web UI** — slskd's own interface, for searching Soulseek, downloading, browsing other users, and chatting.
 - **Soulseek Peers** — lets other Soulseek users connect to you. Without it slskd still works, but you see fewer search results and can't reach some users.
-- Finished downloads land in a folder in FileBrowser Quantum or NextExplorer, where you can open, download, or move them.
+- Finished downloads land in a folder you choose: on a StartOS shared volume, or in FileBrowser Quantum or NextExplorer.
 - Optional **Lidarr** connection: slskd downloads the albums Lidarr wants, and Lidarr renames them and moves them into your library using its own Media Management settings.
 
 ## Getting set up
 
-Install FileBrowser Quantum or NextExplorer first. If you plan to use Lidarr, install it too and pick the same file manager in Lidarr's **Media Storage** action.
+First decide where the files go:
+
+- **Shared volume** — storage StartOS makes available to several services, such as a folder on the server, an attached drive, or a NAS. Add it under **Shared Volumes** in StartOS and give slskd read/write access.
+- **FileBrowser Quantum or NextExplorer** — install one of them first.
+
+If you plan to use Lidarr, install it too and give it the same storage: read/write access to the same shared volume, or the same file manager in Lidarr's **Media Storage** action.
 
 ### The folders
 
@@ -24,7 +29,7 @@ Install FileBrowser Quantum or NextExplorer first. If you plan to use Lidarr, in
 | Music library            | Lidarr moves albums here from the inbox and renames them.            | In Lidarr: its Root Folder |
 | Shared folder (optional) | slskd lets other Soulseek users read it. Usually your music library. | Here: **Shared Folder**    |
 
-- slskd and Lidarr must use the same file manager, so both see the same files.
+- Lidarr must have access to the shared volume or file manager that holds the download folder, or it can't collect the albums. Your music library can be somewhere else.
 - The download folder and the music library must be different folders.
 - You never tell Lidarr where the download folder is. slskd reports where each finished album is, and Lidarr collects it from there.
 
@@ -32,7 +37,7 @@ Install FileBrowser Quantum or NextExplorer first. If you plan to use Lidarr, in
 
 1. Run **Set Admin Password** and keep the username and password it shows. You sign in to the Web UI with them.
 2. Run **Soulseek Account**. Pick a username other Soulseek users will see. Accounts are free: if the name is new, it's registered the first time slskd logs in, with the password in the form. If you already have a Soulseek account, enter its details instead.
-3. Run **Download Folder**. Choose the file manager Lidarr uses, and a folder in it that is only for downloads.
+3. Run **Download Folder**. Choose a shared volume or file manager that Lidarr can also use, and a folder in it that is only for downloads.
 4. Start slskd and open the **Web UI**. The **Soulseek Network** status on the Dashboard turns green once you're logged in.
 
 If Soulseek Network says the login was refused, the username probably belongs to someone else. Run **Soulseek Account** again with a different name.
@@ -43,7 +48,13 @@ If Soulseek Network says slskd has stopped retrying, it stays offline until you 
 
 ### Sharing
 
-Many Soulseek users only send files to people who share something back. Run **Shared Folder** and enter a folder in the same file manager as the download folder, such as `Music` (or `Files/Music` in NextExplorer). The folder must already exist. slskd can read it but never change it. Leave the field empty to stop sharing.
+Many Soulseek users only send files to people who share something back. Run **Shared Folder**, choose where the folder is, and enter its name, such as `Music` (or `Files/Music` in NextExplorer). It doesn't have to be where the download folder is, but it must already exist. slskd can read it but never change it, so for a shared volume read access is enough. Choose **Share nothing** to stop sharing.
+
+### If a shared volume goes offline
+
+slskd stops when the shared volume with the download folder is unavailable or slskd's access to it is removed. The **Download Folder** status on the Dashboard says why. slskd starts again by itself when the volume is back. If only the shared folder is affected, slskd keeps running and shares nothing until the volume returns.
+
+Renaming a shared volume is fine: slskd restarts and follows the new name. After restoring a backup, give slskd access to the volume again, then run **Download Folder** and **Shared Folder** and choose it there.
 
 ### Lidarr
 
@@ -72,7 +83,7 @@ If an album finishes in slskd but never reaches your music library, check these 
 
 If Soularr downloads the wrong albums, raise **Filename Match** or turn on **Include Artist in Searches**. If it finds too little, lower the match or turn artist searches off. An album still downloading when slskd restarts is not imported by Soularr; Lidarr lists it as missing and it is fetched again.
 
-With Soularr, the **Lidarr Automation** status on the Dashboard tells you if Lidarr can't be reached, or if Lidarr can't see the download folder because it uses a different file manager.
+With Soularr, the **Lidarr Automation** status on the Dashboard tells you if Lidarr can't be reached, or if Lidarr can't see the download folder because it has no access to that shared volume or file manager.
 
 ### Transfer limits
 

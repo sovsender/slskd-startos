@@ -1,3 +1,4 @@
+import type { StoreType } from './fileModels/store.json'
 import { i18n } from './i18n'
 
 export const uiPort = 5030
@@ -44,8 +45,57 @@ export function cleanFolder(folder: string) {
   return folder.replace(/^\/+|\/+$/g, '')
 }
 
-export function overlaps(a: string, b: string) {
-  const x = `${cleanFolder(a)}/`
-  const y = `${cleanFolder(b)}/`
+// Lidarr mounts every volume it is given at this path too, so it finds downloads where slskd reports them.
+export const sharedVolumePath = (name: string) => `/mnt/volumes/${name}`
+
+/** A folder in a file manager or on a shared volume. An empty folder is the whole volume. */
+export type Place = { folder: string } & (
+  | { source: FileManager }
+  | { source: 'volume'; volumeId: string }
+)
+
+export function downloadPlace(store: StoreType): Place | null {
+  switch (store.downloadTarget) {
+    case null:
+      return null
+    case 'volume':
+      return store.downloadVolumeId
+        ? {
+            source: 'volume',
+            volumeId: store.downloadVolumeId,
+            folder: cleanFolder(store.volumeFolder),
+          }
+        : null
+    default:
+      return {
+        source: store.downloadTarget,
+        folder: cleanFolder(store[`${store.downloadTarget}Folder`]),
+      }
+  }
+}
+
+export function sharePlace(store: StoreType): Place | null {
+  const folder = cleanFolder(store.shareFolder ?? '')
+  if (store.shareSource === 'volume') {
+    return store.shareVolumeId
+      ? { source: 'volume', volumeId: store.shareVolumeId, folder }
+      : null
+  }
+  return store.shareSource && folder
+    ? { source: store.shareSource, folder }
+    : null
+}
+
+export function overlaps(a: Place, b: Place) {
+  if (a.source !== b.source) return false
+  if (
+    a.source === 'volume' &&
+    b.source === 'volume' &&
+    a.volumeId !== b.volumeId
+  ) {
+    return false
+  }
+  const x = a.folder && `${a.folder}/`
+  const y = b.folder && `${b.folder}/`
   return x.startsWith(y) || y.startsWith(x)
 }

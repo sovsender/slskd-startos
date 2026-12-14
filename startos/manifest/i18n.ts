@@ -24,26 +24,28 @@ export const long = {
 
 export const filebrowserDescription = {
   en_US:
-    'Stores finished downloads when FileBrowser Quantum is the download location',
+    'Holds the download folder or the shared folder when you choose FileBrowser Quantum for it',
   es_ES:
-    'Guarda las descargas terminadas cuando FileBrowser Quantum es la ubicación de descarga',
+    'Contiene la carpeta de descargas o la carpeta compartida cuando eliges FileBrowser Quantum para ella',
   de_DE:
-    'Speichert fertige Downloads, wenn FileBrowser Quantum der Download-Ort ist',
+    'Enthält den Download-Ordner oder den freigegebenen Ordner, wenn du FileBrowser Quantum dafür wählst',
   pl_PL:
-    'Przechowuje ukończone pobrania, gdy FileBrowser Quantum jest lokalizacją pobierania',
+    'Zawiera folder pobierania lub udostępniany folder, gdy wybierzesz dla niego FileBrowser Quantum',
   fr_FR:
-    "Stocke les téléchargements terminés lorsque FileBrowser Quantum est l'emplacement de téléchargement",
+    'Contient le dossier de téléchargement ou le dossier partagé lorsque vous choisissez FileBrowser Quantum pour celui-ci',
 }
 
 export const nextexplorerDescription = {
-  en_US: 'Stores finished downloads when NextExplorer is the download location',
+  en_US:
+    'Holds the download folder or the shared folder when you choose NextExplorer for it',
   es_ES:
-    'Guarda las descargas terminadas cuando NextExplorer es la ubicación de descarga',
-  de_DE: 'Speichert fertige Downloads, wenn NextExplorer der Download-Ort ist',
+    'Contiene la carpeta de descargas o la carpeta compartida cuando eliges NextExplorer para ella',
+  de_DE:
+    'Enthält den Download-Ordner oder den freigegebenen Ordner, wenn du NextExplorer dafür wählst',
   pl_PL:
-    'Przechowuje ukończone pobrania, gdy NextExplorer jest lokalizacją pobierania',
+    'Zawiera folder pobierania lub udostępniany folder, gdy wybierzesz dla niego NextExplorer',
   fr_FR:
-    "Stocke les téléchargements terminés lorsque NextExplorer est l'emplacement de téléchargement",
+    'Contient le dossier de téléchargement ou le dossier partagé lorsque vous choisissez NextExplorer pour celui-ci',
 }
 
 export const lidarrDescription = {

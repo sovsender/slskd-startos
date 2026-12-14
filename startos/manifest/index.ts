@@ -11,6 +11,7 @@ export const manifest = setupManifest({
   donationUrl: null,
   description: { short, long },
   volumes: ['startos', 'main'],
+  sharedVolumes: true,
   images: {
     slskd: {
       source: { dockerTag: 'slskd/slskd:0.26.2' },
