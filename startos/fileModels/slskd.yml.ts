@@ -1,9 +1,10 @@
 import { FileHelper, z } from '@start9labs/start-sdk'
 import { sdk } from '../sdk'
+import { apiRole } from './store.json'
 
 const apiKey = z.object({
   key: z.string(),
-  role: z.enum(['readonly', 'readwrite', 'administrator']),
+  role: apiRole,
   cidr: z.string(),
 })
 

@@ -67,7 +67,7 @@ Run **Lidarr** and choose a method. Use one method, never both: Soularr clears s
 3. In Lidarr, add **Slskd** under **Settings > Indexers** and again under **Settings > Download Clients**, entering that URL and API key in both.
 4. Add an artist or album in Lidarr and search for it. Lidarr downloads it through slskd, then moves it into your library.
 
-The API key has administrator rights in slskd, because the plugin's connection test requires them. slskd is set to accept it only from the server's internal network, where other services run, and not from your LAN or the internet. Treat it like a password anyway, and don't paste it anywhere else.
+The API key has administrator rights in slskd, because the plugin's connection test requires them. It works wherever the slskd Web UI is reachable, so if you make the Web UI reachable from the internet, the key works from there too. Treat it like a password, and don't paste it anywhere else. For other apps, use **External API Key** instead.
 
 #### Downloads stay in the download folder
 
@@ -84,6 +84,16 @@ If an album finishes in slskd but never reaches your music library, check these 
 If Soularr downloads the wrong albums, raise **Filename Match** or turn on **Include Artist in Searches**. If it finds too little, lower the match or turn artist searches off. An album still downloading when slskd restarts is not imported by Soularr; Lidarr lists it as missing and it is fetched again.
 
 With Soularr, the **Lidarr Automation** status on the Dashboard tells you if Lidarr can't be reached, or if Lidarr can't see the download folder because it has no access to that shared volume or file manager.
+
+### Using the API from other apps
+
+Run **External API Key** to give an app or script elsewhere access to slskd's API, such as a mobile app or a Lidarr on another computer. Choose an access level and save; it shows the key. Run the action again whenever you need to see it.
+
+- The app sends the key in the `X-API-Key` header to the **Web UI** address, under `/api/v0`, for example `https://<Web UI address>/api/v0/application`.
+- Read-only and Read-write work the same: both can search, download, and manage transfers. Administrator also sees and controls the Soulseek connection and reads settings and logs. It can also download a memory dump of slskd, which contains its passwords, so choose Administrator only for an app that needs it, such as one whose connection test fails otherwise. No level can change settings or restart slskd.
+- The key works wherever the Web UI is reachable, so if you make the Web UI reachable from the internet, so is the API. Treat the key like a password.
+- **Generate a New Key** replaces the key if it has leaked; apps using the old one stop working. Choose **Off (no key)** to turn it off.
+- Saving a change restarts slskd, which interrupts transfers in progress.
 
 ### Transfer limits
 
