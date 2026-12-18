@@ -15,9 +15,9 @@ export const lidarrHostId = 'ui-multi'
 export const lidarrPort = 8686
 
 export const localhostOnly = '127.0.0.1/32,::1/128'
-// The StartOS container bridge: requests from other services on this server arrive from it.
+// The StartOS container bridge: requests from other services, and those StartOS proxies to the Web UI, arrive from it.
 export const bridgeOnly = '10.0.3.0/24,fd00:3::/64'
-// Plain-HTTP LAN requests reach slskd with the client's own address, so the external key cannot be narrowed.
+// StartOS DNATs plain HTTP to a public IPv6 address with the client's own address, so the bridge range would refuse it.
 export const anyAddress = '0.0.0.0/0,::/0'
 
 export const fileManagers = {

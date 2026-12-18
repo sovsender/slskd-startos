@@ -115,7 +115,7 @@ const dict = {
   '${volume} is not available, so nothing is shared. Sharing resumes once the volume is available again.': 111,
   'Lidarr cannot see ${folder}, so it cannot import downloads. In StartOS, give Lidarr read/write access to the shared volume ${volume}.': 112,
   Access: 113,
-  'Every level can search, download, and manage transfers: slskd does not limit those by role. Read-write adds connecting to and disconnecting from Soulseek. Administrator adds reading settings and logs and restarting slskd; apps that test their connection through /api/v0/options need it. No level can change settings. Off removes the key.': 114,
+  'Read-only and Read-write work the same in slskd today: both can search, download, browse users, chat, and manage transfers. Administrator adds the Soulseek connection (its status, connecting, and disconnecting), reading settings with passwords hidden, logs, and a memory dump of slskd, which contains its passwords: choose it only for apps that need it, such as those that test their connection through /api/v0/options. No level can change settings or restart slskd. Off removes the key.': 114,
   'Off (no key)': 115,
   'Read-only': 116,
   'Read-write': 117,
