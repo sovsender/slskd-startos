@@ -1,28 +1,22 @@
-import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
-import { storeJson } from '../fileModels/store.json'
+import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.26.2:5',
+  version: '0.26.2:6',
   releaseNotes: {
     en_US:
-      'You can now save downloads to a StartOS shared volume, and share a folder from one. The shared folder no longer has to be in the same place as the download folder. Existing settings stay as they are. Give slskd access to a volume under Shared Volumes in StartOS, then run Download Folder or Shared Folder.',
+      'New External API Key action: turn on an API key that apps and scripts on your network can use with the slskd API, with the access level you choose. It is off until you turn it on.',
     es_ES:
-      'Ahora puedes guardar las descargas en un volumen compartido de StartOS y compartir una carpeta desde uno. La carpeta compartida ya no tiene que estar en el mismo sitio que la carpeta de descargas. Los ajustes existentes no cambian. Da acceso a slskd a un volumen en Volúmenes compartidos en StartOS y ejecuta Carpeta de descargas o Carpeta compartida.',
+      'Nueva acción Clave de API externa: activa una clave de API que las aplicaciones y scripts de tu red pueden usar con la API de slskd, con el nivel de acceso que elijas. Está desactivada hasta que la actives.',
     de_DE:
-      'Du kannst Downloads jetzt auf einem freigegebenen Volume von StartOS speichern und einen Ordner davon freigeben. Der freigegebene Ordner muss nicht mehr am selben Ort wie der Download-Ordner liegen. Bestehende Einstellungen bleiben unverändert. Gib slskd in StartOS unter „Freigegebene Volumes“ Zugriff auf ein Volume und führe dann Download-Ordner oder Freigegebener Ordner aus.',
+      'Neue Aktion „Externer API-Schlüssel“: Schalte einen API-Schlüssel ein, mit dem Apps und Skripte in deinem Netzwerk die slskd-API nutzen können, mit der Zugriffsstufe deiner Wahl. Er bleibt aus, bis du ihn einschaltest.',
     pl_PL:
-      'Możesz teraz zapisywać pobrane pliki na woluminie współdzielonym StartOS i udostępniać z niego folder. Udostępniany folder nie musi już być w tym samym miejscu co folder pobierania. Dotychczasowe ustawienia pozostają bez zmian. Przyznaj slskd dostęp do woluminu w sekcji Woluminy współdzielone w StartOS, a następnie uruchom akcję Folder pobierania lub Folder udostępniony.',
+      'Nowa akcja Zewnętrzny klucz API: włącz klucz API, którego aplikacje i skrypty w Twojej sieci mogą używać z API slskd, z wybranym poziomem dostępu. Jest wyłączony, dopóki go nie włączysz.',
     fr_FR:
-      'Vous pouvez désormais enregistrer les téléchargements sur un volume partagé de StartOS et partager un dossier depuis un tel volume. Le dossier partagé ne doit plus être au même endroit que le dossier de téléchargement. Les réglages existants restent inchangés. Donnez à slskd accès à un volume dans Volumes partagés de StartOS, puis lancez Dossier de téléchargement ou Dossier partagé.',
+      'Nouvelle action Clé API externe : activez une clé API que les applications et scripts de votre réseau peuvent utiliser avec l’API de slskd, avec le niveau d’accès de votre choix. Elle reste désactivée tant que vous ne l’activez pas.',
   },
   migrations: {
-    // Before 0.26.2:5 the shared folder was always where the download folder was.
-    up: async ({ effects }) => {
-      const store = await storeJson.read().once()
-      if (store?.shareFolder && !store.shareSource) {
-        await storeJson.merge(effects, { shareSource: store.downloadTarget })
-      }
-    },
-    down: IMPOSSIBLE,
+    up: async () => {},
+    // 0.26.2:5 ignores the new store keys and rewrites slskd.yml without the external key.
+    down: async () => {},
   },
 })

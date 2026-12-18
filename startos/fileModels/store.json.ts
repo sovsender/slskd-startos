@@ -3,6 +3,8 @@ import { sdk } from '../sdk'
 
 const nullableString = z.string().nullable().catch(null)
 
+export const apiRole = z.enum(['readonly', 'readwrite', 'administrator'])
+
 const storageSource = z.enum(['filebrowser', 'nextexplorer', 'volume'])
 
 const shape = z.looseObject({
@@ -11,6 +13,9 @@ const shape = z.looseObject({
   startosApiKey: nullableString,
   soularrApiKey: nullableString,
   pluginApiKey: nullableString,
+  externalApiKey: nullableString,
+  // Null leaves the external key out of slskd.yml.
+  externalApiRole: apiRole.nullable().catch(null),
   soulseekUsername: nullableString,
   soulseekPassword: nullableString,
   downloadTarget: storageSource.nullable().catch(null),

@@ -114,6 +114,17 @@ const dict = {
   'slskd no longer has access to the shared volume that holds the shared folder, so nothing is shared. Give it access again in StartOS, or choose another location in Shared Folder.': 110,
   '${volume} is not available, so nothing is shared. Sharing resumes once the volume is available again.': 111,
   'Lidarr cannot see ${folder}, so it cannot import downloads. In StartOS, give Lidarr read/write access to the shared volume ${volume}.': 112,
+  Access: 113,
+  'Every level can search, download, and manage transfers: slskd does not limit those by role. Read-write adds connecting to and disconnecting from Soulseek. Administrator adds reading settings and logs and restarting slskd; apps that test their connection through /api/v0/options need it. No level can change settings. Off removes the key.': 114,
+  'Off (no key)': 115,
+  'Read-only': 116,
+  'Read-write': 117,
+  Administrator: 118,
+  'Generate a New Key': 119,
+  'Replace the key with a new one. Apps using the old key stop working until you give them the new one.': 120,
+  'External API Key': 121,
+  'An API key for apps and scripts outside this server, such as a mobile app or a Lidarr elsewhere. It works wherever the Web UI is reachable. Saving a change to the access restarts slskd.': 122,
+  'Send this key in the X-API-Key header to the Web UI address, under /api/v0, for example https://<Web UI address>/api/v0/application. Treat it like a password. Run this action again to see it later.': 123,
 } as const
 
 /**

@@ -85,6 +85,16 @@ If Soularr downloads the wrong albums, raise **Filename Match** or turn on **Inc
 
 With Soularr, the **Lidarr Automation** status on the Dashboard tells you if Lidarr can't be reached, or if Lidarr can't see the download folder because it has no access to that shared volume or file manager.
 
+### Using the API from other apps
+
+Run **External API Key** to give an app or script elsewhere access to slskd's API, such as a mobile app or a Lidarr on another computer. Choose an access level and save; it shows the key. Run the action again whenever you need to see it.
+
+- The app sends the key in the `X-API-Key` header to the **Web UI** address, under `/api/v0`, for example `https://<Web UI address>/api/v0/application`.
+- Every level can search and download. Read-write also connects and disconnects slskd from Soulseek, and Administrator also reads settings and logs and can restart slskd. Some apps test their connection in a way that needs Administrator. No level can change settings.
+- The key works wherever the Web UI is reachable, so if you make the Web UI reachable from the internet, so is the API. Treat the key like a password.
+- **Generate a New Key** replaces the key if it has leaked; apps using the old one stop working. Choose **Off (no key)** to turn it off.
+- Saving a change restarts slskd, which interrupts transfers in progress.
+
 ### Transfer limits
 
 If Soulseek traffic slows down the rest of your network, run **Transfer Limits** to cap upload and download slots and speeds.

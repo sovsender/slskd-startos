@@ -8,6 +8,7 @@ import { i18n } from './i18n'
 import { sdk } from './sdk'
 import {
   adminUsername,
+  anyAddress,
   appDir,
   bridgeOnly,
   downloadPlace,
@@ -350,6 +351,7 @@ async function build(root: T.Effects, effects: T.Effects) {
     .const()
 
   const pluginApiKey = store.lidarrPluginEnabled ? store.pluginApiKey : null
+  const externalApiKey = store.externalApiRole ? store.externalApiKey : null
 
   const yml: SlskdYml = {
     remote_configuration: false,
@@ -388,6 +390,15 @@ async function build(root: T.Effects, effects: T.Effects) {
                   key: pluginApiKey,
                   role: 'administrator' as const,
                   cidr: bridgeOnly,
+                },
+              }
+            : {}),
+          ...(externalApiKey && store.externalApiRole
+            ? {
+                external: {
+                  key: externalApiKey,
+                  role: store.externalApiRole,
+                  cidr: anyAddress,
                 },
               }
             : {}),

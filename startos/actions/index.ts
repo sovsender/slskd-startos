@@ -1,5 +1,6 @@
 import { sdk } from '../sdk'
 import { downloadLocation } from './downloadLocation'
+import { externalApiKey } from './externalApiKey'
 import { lidarrAutomation } from './lidarrAutomation'
 import { setAdminPassword } from './setAdminPassword'
 import { sharing } from './sharing'
@@ -13,3 +14,4 @@ export const actions = sdk.Actions.of()
   .addAction(sharing)
   .addAction(transferLimits)
   .addAction(lidarrAutomation)
+  .addAction(externalApiKey)
