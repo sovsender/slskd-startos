@@ -1,18 +1,18 @@
 import { VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '0.26.2:6',
+  version: '0.26.2:7',
   releaseNotes: {
     en_US:
-      'New External API Key action: turn on an API key that apps and scripts on your network can use with the slskd API, with the access level you choose. It is off until you turn it on.',
+      'Soularr updated to v1.2.4: one unanswered slskd request no longer stalls Soularr, and Soularr no longer clears slskd’s list of finished downloads, so clear it in slskd’s Downloads page. The Soularr image also gets the latest Python base security updates.',
     es_ES:
-      'Nueva acción Clave de API externa: activa una clave de API que las aplicaciones y scripts de tu red pueden usar con la API de slskd, con el nivel de acceso que elijas. Está desactivada hasta que la actives.',
+      'Soularr actualizado a v1.2.4: una solicitud de slskd sin respuesta ya no bloquea Soularr, y Soularr ya no borra la lista de descargas terminadas de slskd, así que bórrala en la página Downloads de slskd. La imagen de Soularr también recibe las últimas actualizaciones de seguridad de su base de Python.',
     de_DE:
-      'Neue Aktion „Externer API-Schlüssel“: Schalte einen API-Schlüssel ein, mit dem Apps und Skripte in deinem Netzwerk die slskd-API nutzen können, mit der Zugriffsstufe deiner Wahl. Er bleibt aus, bis du ihn einschaltest.',
+      'Soularr auf v1.2.4 aktualisiert: Eine unbeantwortete slskd-Anfrage hält Soularr nicht mehr auf, und Soularr leert die Liste abgeschlossener Downloads in slskd nicht mehr, leere sie also auf der Seite Downloads in slskd. Das Soularr-Image erhält außerdem die neuesten Sicherheitsupdates seiner Python-Basis.',
     pl_PL:
-      'Nowa akcja Zewnętrzny klucz API: włącz klucz API, którego aplikacje i skrypty w Twojej sieci mogą używać z API slskd, z wybranym poziomem dostępu. Jest wyłączony, dopóki go nie włączysz.',
+      'Soularr zaktualizowany do v1.2.4: jedno żądanie slskd bez odpowiedzi nie blokuje już Soularr, a Soularr nie czyści już listy ukończonych pobrań w slskd, więc wyczyść ją na stronie Downloads w slskd. Obraz Soularr otrzymuje też najnowsze poprawki bezpieczeństwa bazy Python.',
     fr_FR:
-      'Nouvelle action Clé API externe : activez une clé API que les applications et scripts de votre réseau peuvent utiliser avec l’API de slskd, avec le niveau d’accès de votre choix. Elle reste désactivée tant que vous ne l’activez pas.',
+      'Soularr mis à jour en v1.2.4 : une requête slskd sans réponse ne bloque plus Soularr, et Soularr ne vide plus la liste des téléchargements terminés de slskd ; videz-la depuis la page Downloads de slskd. L’image de Soularr reçoit aussi les dernières mises à jour de sécurité de sa base Python.',
   },
   migrations: {
     up: async () => {},
